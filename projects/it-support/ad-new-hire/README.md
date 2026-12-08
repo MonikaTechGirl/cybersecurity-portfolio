@@ -3,6 +3,13 @@
 **Environment:** SysDesks simulated help desk  
 **Status:** Resolved in the simulator; account properties verified. Interactive sign-in not tested.
 
+## 60-second summary
+
+- **Problem:** Provision an authorized simulated new employee account.
+- **My work:** Created the account in the HR OU and inspected the user properties.
+- **Outcome:** Account properties checked and ticket resolved in the simulator; sign-in not tested.
+- **Next step:** Verify sign-in and appropriate access in an authorized environment.
+
 ## Objective
 Provision a new employee account in the appropriate organizational unit (OU).
 
