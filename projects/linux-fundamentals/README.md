@@ -5,6 +5,13 @@
 **Progress verified:** 4 December 2026  
 **Status:** Linux Fundamentals completed — 40/40 exercises passed (100%).
 
+## 60-second summary
+
+- **Problem:** Build Linux command-line foundations for defensive security.
+- **My work:** Completed Praxexa Linux Fundamentals exercises covering shell, files, permissions and system inspection.
+- **Outcome:** 40/40 exercises passed in the training platform; the full SOC track remains in progress.
+- **Next step:** Continue Linux and SOC practice and document independently verified labs.
+
 ## Verified learning outcome
 
 | Measure | Result |
