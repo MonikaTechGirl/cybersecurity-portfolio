@@ -4,6 +4,13 @@
 **Environment:** Personal Windows computer  
 **Status:** Investigation in progress; source of the unexpected sound not established.
 
+## 60-second summary
+
+- **Problem:** Investigate an unexpected sound associated with Windows use and sleep/wake activity.
+- **My work:** Reviewed System and Security logs, event IDs and timestamps.
+- **Outcome:** System events supported a sleep/wake sequence; the sound source and any compromise were not established.
+- **Next step:** Correlate additional records and reproduce the sound under controlled conditions.
+
 ## Objective
 Investigate an unexpected sound associated with computer use or a sleep/wake/unlock sequence, and distinguish routine system events from potential security indicators.
 
