@@ -2,6 +2,13 @@
 
 **Personal cybersecurity portfolio | 7 December 2026 | Defensive email triage**
 
+## 60-second summary
+
+- **Problem:** Determine whether six real emails were phishing or legitimate, and identify patterns between suspicious messages.
+- **My work:** Reviewed sender information and authentication results, investigated sending IPs and historical abuse, and compared existing URL scans using Gmail, AbuseIPDB, IPinfo and urlscan.io. Header and HTML extraction and documentation were AI-assisted.
+- **Findings:** Two cases were assessed as high-confidence phishing, three as likely phishing and one Apple notification as legitimate with high confidence. The Ledger impersonation passed SPF, DKIM and DMARC, its sending IP had a 0% abuse score despite 11 historical reports, and its destination domain was marked malicious by Google Safe Browsing as displayed on 7 December.
+- **Next steps:** Report suspicious messages, verify account alerts independently, and use specific indicators for targeted detection rather than blocking shared infrastructure. No actual compromise or attacker identity was established.
+
 ## Overview
 I investigated six real emails from my personal mailbox: five suspected phishing messages and one likely legitimate iCloud notification as a control. I performed practical OSINT lookups and reviewed the evidence with AI-assisted header/HTML extraction and documentation. The scope was passive triage: no direct visits to suspicious destinations, credential submission, exploitation, or confirmation of compromise.
 
