@@ -4,6 +4,13 @@
 **Environment:** SysDesks simulated help desk, Windows  
 **Status:** Platform ticket completed; DHCP configuration restored. End-to-end connectivity not independently verified.
 
+## 60-second summary
+
+- **Problem:** A simulated Windows workstation had an APIPA address and missing gateway/DNS configuration.
+- **My work:** Inspected the IP configuration, released the address, renewed the DHCP lease and rechecked settings.
+- **Outcome:** A valid private IPv4 lease, gateway and DNS settings were recorded; internet access was not tested.
+- **Next step:** Test gateway reachability, DNS and internet connectivity.
+
 ## Objective
 Diagnose a workstation that failed to obtain an IPv4 configuration and restore a DHCP lease.
 
