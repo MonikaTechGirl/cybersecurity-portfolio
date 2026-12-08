@@ -4,6 +4,13 @@
 **Environment:** Spare physical laptop; non-production personal learning lab  
 **Status:** Reassembled and booted successfully; several diagnostic findings remain open.
 
+## 60-second summary
+
+- **Problem:** Investigate an unused laptop and assess its basic operation.
+- **My work:** Performed firmware and Windows diagnostics, hardware inspection, disassembly and reassembly.
+- **Outcome:** Windows booted after reassembly; battery, BIOS and drive warnings remain unresolved.
+- **Next step:** Complete storage, power and peripheral verification before claiming repair.
+
 ## Objective
 Learn practical laptop hardware inspection, Windows diagnostics and systematic troubleshooting without replacing parts or accessing previous-owner data.
 
