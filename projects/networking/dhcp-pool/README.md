@@ -4,6 +4,13 @@
 **Environment:** Guided training simulation  
 **Status:** DHCP configuration change recorded; all-device connectivity not independently verified.
 
+## 60-second summary
+
+- **Problem:** Some simulated customer devices could not obtain connectivity.
+- **My work:** Used fault isolation to identify a likely DHCP pool limitation and expanded the pool in a guided router exercise.
+- **Outcome:** Configuration change recorded; all-device connectivity not independently verified.
+- **Next step:** Reconnect affected devices and verify their IP configuration and connectivity.
+
 ## Objective
 Investigate intermittent connectivity affecting several customer devices and practice router configuration and customer communication.
 
