@@ -9,7 +9,7 @@ I'm developing practical technical skills through personal lab work, simulated h
 | Project | What I did and found | Status |
 | --- | --- | --- |
 | [Real-World Phishing Investigation](projects/real-world-phishing-investigation/README.md) | Investigated six emails; compared authentication, IP reputation and historical URL scans. | Completed passive investigation |
-| [HP ProBook Diagnostics](projects/home-it-lab/hp-probook-diagnostics/README.md) | Inspected and reassembled a laptop; verified Windows boot, 4 GB RAM detection and all four USB ports. | Basic functional checks verified; findings remain open |
+| [HP ProBook Diagnostics](projects/home-it-lab/hp-probook-diagnostics/README.md) | Inspected and reassembled a laptop; verified Windows boot, 4 GB RAM detection and all four USB ports. | Diagnostic learning completed; faults remain unresolved |
 | [Hidden SSID Troubleshooting](projects/it-support/hidden-ssid/README.md) | Restored a simulated wireless connection; requester confirmed access. | Resolved in simulation |
 
 ## IT Support and Networking
@@ -31,7 +31,7 @@ I'm developing practical technical skills through personal lab work, simulated h
 
 ## Home IT Lab
 
-[HP ProBook 4510s Diagnostics](projects/home-it-lab/hp-probook-diagnostics/README.md) — physical hardware, firmware and Windows troubleshooting. The laptop booted after reassembly; RAM detection, keyboard, touchpad, speakers, DVD eject and all four USB ports were verified. Battery, BIOS, drive health and Wi-Fi findings remain open; the memory error test result is pending.
+[HP ProBook 4510s Diagnostics](projects/home-it-lab/hp-probook-diagnostics/README.md) — physical hardware, firmware and Windows troubleshooting. The laptop booted after reassembly; RAM detection, keyboard, touchpad, speakers, DVD eject and all four USB ports were verified. Windows Memory Diagnostic detected no errors (Event ID 1101). The diagnostic learning project is complete; battery, BIOS, drive health, RTC and Wi-Fi findings remain unresolved.
 
 ## Linux and technical foundations
 
