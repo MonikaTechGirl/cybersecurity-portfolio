@@ -1,6 +1,6 @@
 # HP ProBook 4510s — Hardware Diagnostics & Troubleshooting
 
-**Home IT Lab | Project 01 | 14 November – 9 December 2026**
+**Home IT Lab | Project 01 | 12 November – 9 December 2026 (initial inspection through diagnostic closure)**
 
 **Project status: COMPLETED — diagnostic learning objective.**  
 **Repair status: unresolved faults remain.**  
@@ -35,14 +35,29 @@ I completed a partial disassembly, identified and inspected components, reinstal
 
 ## Investigation timeline
 
-| Session | Work performed |
+Dates below are recorded session dates in local Danish time, not the unreliable date displayed by the laptop. The initial preliminary check is included separately from the six numbered diagnostic sessions.
+
+| Date (2026) | Observation reference | Work performed |
+| --- | --- | --- |
+| 12 November | Preliminary check, before numbered notebook | Identified the HP ProBook 4510s and attempted an initial power-button test with the battery removed; no response was reported. No working charger was available at that stage. |
+| 14 November | 001–024, including Additional Note 014 | New AC adapter arrived; first successful Windows boot. Battery/connector inspection, reseating and power reset, Windows and storage inventory. The fuller Session 01 documentation also records WMIC, read-only CHKDSK, BIOS inspection and F2 Start-up Test PASS. The earliest snapshot ended with Observation 015 pending; later Session 01 records supersede it. |
+| 21 November | 025–027; initial physical access | F4 comprehensive HDD test manually aborted at 20%; WMI SMART query FALSE / Reason 0; historical Disk Event ID 7 investigated. Began physical access with AC disconnected and the main battery removed; loosened the switch cover and removed fasteners. The keyboard and HDD were still in place at the stopping point. |
+| 22 November | 028–033 | Cooling system inspection; keyboard/upper assembly and ribbon access; HDD removal, bay inspection and unidentified loose spring; SATA interface, both RAM modules and sockets inspected. Laptop left unpowered and disassembled. |
+| 29 November | 034–040 | WLAN/BT connections, RTC cell and accessible motherboard anatomy; RAM and HDD reinstalled; palmrest, keyboard ribbon, keyboard and switch cover reassembled. BIOS Recovery (500) appeared, but successful Windows boot was confirmed. |
+| 8 December | 041–052 | F4 quick test began (final result not captured), comprehensive test stalled at 20% again; Esc returned to the menu. Disk Event ID 7 revisited. Keyboard operation confirmed. Network adapter/driver status, IP and WLAN command-line checks, wireless indicator and Mobility Center investigated. |
+| 9 December | 053–071 | Windows Network Troubleshooter, Network Connections, wireless Advanced/Power Management, BIOS WLAN and service checks; Device Manager inventory, DirectX and performance diagnostics, physical function tests, two-pass memory diagnostic, RTC retention check and diagnostic closure. |
+
+### Documentation and evidence milestones (not additional hardware tests)
+
+| Date (2026) | Documentation milestone |
 | --- | --- |
-| 14 November | AC startup, battery reseat and power reset, hardware inventory, WMIC, read-only CHKDSK, BIOS inspection and successful F2 Start-up Test. |
-| 21 November | F4 comprehensive HDD test stopped at 20%; WMI SMART failure-prediction query; historical Disk Event ID 7 investigated. |
-| 22 November | Physical hardware access; cooling system, keyboard ribbon, RAM, HDD, connectors and HDD bay inspected; unidentified loose spring found. |
-| 29 November | WLAN/BT connections and RTC cell inspected; RAM and HDD reinstalled; keyboard, palmrest and other removed parts reassembled; successful Windows boot. |
-| 8 December | Repeated F4 HDD test stall at 20%; Event Viewer and network adapter/driver checks; IP and WLAN command-line diagnostics; Mobility Center wireless control investigated. |
-| 9 December | Windows network troubleshooting, BIOS wireless settings, services and power management; Device Manager inventory, DirectX and performance diagnostics, physical function tests, two-pass memory test, RTC check and project closure. |
+| 15 November | Baseline reconciliation recorded in the historical tracker (UTC timestamp 14 November 23:08, corresponding to 15 November 00:08 local time). Earlier Session 01 snapshot preserved. |
+| 20 November | Historical evidence audit identified 39 Session 01 original photographs and recovered the later WMIC, CHKDSK, BIOS and F2 evidence. No new laptop test is inferred from this audit. |
+| 30 November | Historical website/tracker export documented the existing gallery and evidence records; this is a documentation milestone, not a confirmed new hardware session. |
+| 9 December | The website update package covering 8 December was prepared, and final diagnostic and notebook records were consolidated through Observation 071. A full live website audit remains separate. |
+
+The date on an archive, export or report is not necessarily a new practical-work date. No additional hands-on dates have been assigned without source evidence.
+
 
 ## 1. Initial power and firmware diagnostics
 
@@ -61,9 +76,15 @@ The disk was detected and Windows booted, but several checks raised concerns. I 
 | --- | --- | --- |
 | `wmic diskdrive get model,status` | Fujitsu MJA2250BH G2 ATA Device; OK | Limited reported status, not a comprehensive hardware test. |
 | `chkdsk C:` | Read-only check completed; no file-system problems; 0 KB bad sectors reported | No file-system issue found by this check; not a full surface scan. |
-| WMI SMART failure prediction | PredictFailure = FALSE; Reason = 0 | No failure predicted by this query; does not rule out disk problems. |
+| WMI SMART failure prediction (21 November) | PredictFailure = FALSE; Reason = 0 | No failure predicted by this query; does not rule out disk problems. |
 | HP F4 comprehensive HDD test | Repeatedly stalled at 20%; manually stopped | INCONCLUSIVE. No pass/fail result. Quick-test final result not captured. |
 | Event Viewer, Windows Logs > System | Disk, Event ID 7 | Historical bad-block error. System clock was unreliable, so the recorded date cannot establish the true event date. |
+
+The read-only WMI query used on 21 November (Administrator Command Prompt):
+
+```cmd
+wmic /namespace:\\root\wmi path MSStorageDriver_FailurePredictStatus get PredictFailure,Reason
+```
 
 Recorded Event ID 7 message:
 
@@ -75,7 +96,7 @@ Recorded Event ID 7 message:
 
 ## 3. Physical hardware inspection and reassembly
 
-With power disconnected, I accessed the laptop's internal components and documented their location, connections and purpose.
+Physical access began on 21 November; the documented keyboard/HDD/RAM removal and inspection continued on 22 November. Reassembly and first successful post-reassembly Windows boot were recorded on 29 November. With power disconnected, I accessed the laptop's internal components and documented their location, connections and purpose.
 
 - Removed the keyboard, HDD, both memory modules and optical drive during the partial teardown.
 - Inspected the keyboard ribbon and ZIF connector, RAM slots and contacts, SATA connector and HDD caddy, accessible motherboard components and internal wiring.
@@ -236,6 +257,6 @@ The next main lab project remains Acer Aspire 5732Z — Linux & Server Administr
 
 ## Evidence and privacy
 
-This public case study is based on the private final diagnostic report (14 November–9 December 2026), notebook Observations 001–071 and Additional Note 014, session records and photographic evidence. The memory result is documented in Observation 069, RTC in Observation 070 and project closure in Observation 071. A full website/evidence audit is separate from the diagnostic project and is not claimed complete here.
+This public case study is based on the preliminary 12 November conversation, the private final diagnostic report (14 November–9 December 2026), notebook Observations 001–071 and Additional Note 014, session records and photographic evidence. The memory result is documented in Observation 069, RTC in Observation 070 and project closure in Observation 071. A full website/evidence audit is separate from the diagnostic project and is not claimed complete here.
 
-The original photos, detailed private notebook and sensitive hardware identifiers remain in the private evidence archive. This README records the verified technical findings and exact diagnostic messages without exposing previous-owner personal data. Windows 7 is kept offline; no important data should be stored on the suspect HDD.
+The original photos, detailed private notebook and sensitive hardware identifiers remain in the private evidence archive. The early 14 November archive contains 27 originals (six public display crops were prepared); a later historical audit documents 39 Session 01 originals. The 21 November archive contains 25 originals, the corrected 22 November archive contains 47 photographs and one video, and the 29 November archive contains 26 originals and 12 selected display copies. The 8 December website package contains four cropped display images and was prepared on 9 December. The accessible archive manifests for the 27, 25, 48 and 26 original files were checked against their SHA-256 hashes. These are archive counts, not counts of currently published images; the larger Session 01 archive and complete live gallery were not independently reverified in this review. This README records the verified technical findings and exact diagnostic messages without exposing previous-owner personal data. Windows 7 is kept offline; no important data should be stored on the suspect HDD.
