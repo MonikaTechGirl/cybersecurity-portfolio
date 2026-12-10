@@ -26,6 +26,7 @@ I'm developing practical technical skills through personal lab work, simulated h
 
 | Project | Focus | Status |
 | --- | --- | --- |
+| [Passive Malware Triage](projects/passive-malware-triage/README.md) | Hash-based report analysis, ATT&CK validation, evidence grading | Completed passive investigation; attribution unconfirmed |
 | [Phishing Investigation](projects/real-world-phishing-investigation/README.md) | Email security, OSINT, IOC analysis and threat correlation | Completed within passive scope |
 | [Windows Event Viewer Investigation](projects/windows-event-log-investigation/README.md) | Sleep/wake events, logon types and timestamp correlation | In progress; sound source unknown |
 
