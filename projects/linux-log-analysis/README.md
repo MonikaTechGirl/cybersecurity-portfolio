@@ -16,12 +16,12 @@
 | 2.2 | `grep "Failed password" /var/log/auth.log \| grep "admin"` | Narrow to entries mentioning admin |
 
 ## Findings
-The count returned **718 failed password entries**. After a conceptual hint, I recalled the command myself. Further filtering showed failed SSH attempts against invalid user `admin` from several documentation-range IP addresses: 198.51.100.202, 203.0.113.140, 192.0.2.44 and 203.0.113.88. Web access logs showed HTTP 404 responses to requests for `/wp-login.php` and `/.env`.
+The count returned **718 failed password entries**. Further filtering showed failed SSH attempts against invalid user `admin` from several documentation-range IP addresses: 198.51.100.202, 203.0.113.140, 192.0.2.44 and 203.0.113.88. Web access logs showed HTTP 404 responses to requests for `/wp-login.php` and `/.env`.
 
 ## Assessment
 These patterns may suggest automated probing or brute-force activity, but do not establish malicious intent or successful compromise. Investigate successful logins, timestamps, usernames and source patterns before concluding. The simple admin filter matches text anywhere in a line, so inspect the actual username field.
 
-## Learning transparency
-This is a simulated beginner exercise, not a production incident. ChatGPT provided conceptual guidance, hints and verification. Original screenshots are selected separately; not yet attached to this repository.
+## Scope and evidence
+This is a simulated beginner exercise, not a production incident. Original screenshots are not yet attached.
 
 Next exercise: Authentication Logs 2.3.
