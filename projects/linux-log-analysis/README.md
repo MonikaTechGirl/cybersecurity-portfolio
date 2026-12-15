@@ -26,7 +26,7 @@ The output included archive unpack startup and a libssl3:amd64 upgrade from 3.0.
 ```bash
 head -n 4 /var/log/nginx/access.log
 ```
-Requests included GET /portal/appointments (200), GET /wp-login.php (404), GET /.env (404) and POST /portal/api/session (200). The latter two sensitive-path probes of interest are /wp-login.php and /.env; a 404 indicates the requested resource was not found, not proof of compromise. HTTP method, path, status and source IP help contextualize web activity.
+Requests included GET /portal/appointments (200), GET /wp-login.php (404), GET /.env (404) and POST /portal/api/session (200). The sensitive-path probes of interest are /wp-login.php and /.env; a 404 indicates the requested resource was not found, not proof of compromise. HTTP method, path, status and source IP help contextualize web activity.
 
 ## 1.2 — Extract timestamps
 ```bash
@@ -51,18 +51,6 @@ Result: 718 matching lines; exercise passed. The -c option counts matching lines
 grep "Failed password" /var/log/auth.log | grep "admin"
 ```
 Visible results included failed attempts for invalid user admin from 198.51.100.202, 203.0.113.140, 192.0.2.44 and 203.0.113.88. These are documentation-range addresses in a simulated environment. The second grep matches text anywhere in the line, so inspect the actual username field. No total count or successful compromise was established.
-
-## Key terminology
-- Authentication — tapatybės patvirtinimas
-- Timestamp — laiko žyma
-- Hostname — įrenginio vardas
-- PID — proceso identifikatorius
-- Delimiter — skirtukas
-- Pipe — komandų išvesties perdavimas
-- Failed login — nesėkmingas prisijungimas
-- Brute force — slaptažodžių spėjimas daugeliu bandymų
-- Password spraying — kelių slaptažodžių bandymas prieš daug paskyrų
-- False positive — klaidingas teigiamas aptikimas
 
 ## Conclusion and next step
 This was a Praxexa simulated lab, not a production incident. The exercises demonstrate read-only log inspection, parsing, filtering and evidence-based interpretation. Optional kernel and rotated-log exercises are not recorded as completed. Next: Authentication Logs 2.3.
