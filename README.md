@@ -10,6 +10,7 @@ I'm developing practical technical skills through personal lab work, simulated h
 | --- | --- | --- |
 | [Real-World Phishing Investigation](projects/real-world-phishing-investigation/README.md) | Investigated six emails; compared authentication, IP reputation and historical URL scans. | Completed passive investigation |
 | [HP ProBook Diagnostics](projects/home-it-lab/hp-probook-diagnostics/README.md) | Inspected and reassembled a laptop; verified Windows boot, 4 GB RAM detection and all four USB ports. | Diagnostic learning completed; faults remain unresolved |
+| [Acer Aspire 5732Z Baseline](projects/home-it-lab/acer-aspire-5732z/README.md) | Established the Windows, HDD and RAM baseline before an SSD upgrade and Linux installation. | Session 01 completed; project in progress |
 | [Hidden SSID Troubleshooting](projects/it-support/hidden-ssid/README.md) | Restored a simulated wireless connection; requester confirmed access. | Resolved in simulation |
 
 ## IT Support and Networking
@@ -34,6 +35,8 @@ I'm developing practical technical skills through personal lab work, simulated h
 ## Home IT Lab
 
 [HP ProBook 4510s Diagnostics](projects/home-it-lab/hp-probook-diagnostics/README.md) — physical hardware, firmware and Windows troubleshooting. The laptop booted after reassembly; RAM detection, keyboard, touchpad, speakers, DVD eject and all four USB ports were verified. Windows Memory Diagnostic detected no errors (Event ID 1101). The diagnostic learning project is complete; battery, BIOS, drive health, RTC and Wi-Fi findings remain unresolved.
+
+[Acer Aspire 5732Z — Windows Hardware Baseline](projects/home-it-lab/acer-aspire-5732z/README.md) — Task Manager, Resource Monitor, WMIC, SMART, CHKDSK, Event Viewer, Disk Management and Windows Memory Diagnostic. Session 01 found no RAM errors, file-system problems or SMART failure within the checks performed. The wider SSD and Linux project remains in progress.
 
 ## Linux and technical foundations
 
