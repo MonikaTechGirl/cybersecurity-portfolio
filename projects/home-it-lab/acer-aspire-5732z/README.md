@@ -59,9 +59,15 @@ Within the scope of these checks, I found no evidence of RAM errors, file-system
 
 The laptop is still slow, and the 5400 RPM hard disk is the likely performance bottleneck. The planned SSD is therefore documented as a performance upgrade, not as a repair for a confirmed failed drive.
 
+## Session 02 — CPU temperature and Debian USB (19 December 2026)
+
+- **Observation 008:** Core Temp showed 49/46 °C at low load. At one snapshot with both cores at 100%, temperatures were 65/63 °C and the CPU ran at about 2.13 GHz. The recorded maxima were 65/64 °C. A later snapshot was 50/47 °C. This was a short check. Sustained temperatures and fan operation were not independently verified.
+- **Firmware access:** F2 requested a setup password. The F12 one-time boot menu was available and listed the installer USB as USB HDD: MIMOBOT.
+- **Installer verification:** Rufus ISO Image mode failed with an invalid cluster size error. DD Image mode completed on the 2 GB USB. The Acer then reached the Debian 13 installer menu in BIOS mode. I stopped at the menu with the original HDD still installed.
+
 ## Next step
 
-Observation 008 will assess CPU temperature and cooling before physical inspection and the SSD swap. Audio, power, device/driver and remaining peripheral checks are also still pending.
+Replace the existing HDD with the WD Green 240 GB 2.5-inch SATA SSD. Boot the verified Debian 13.8 amd64 netinst USB and confirm the installer detects the SSD before installation.
 
 ## Privacy and evidence limits
 
