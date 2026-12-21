@@ -1,13 +1,13 @@
-# Acer Aspire 5732Z — Windows Hardware Baseline
+# Acer Aspire 5732Z — Hardware Diagnostics, SSD Upgrade and Debian
 
 > Personal Home IT Lab · Project 02 · Session 01 · 18 December 2026  
-> Status: Session complete; wider Acer project remains in progress.
+> Status: Hardware baseline, SSD replacement and first Debian boot verified; Linux lab practice is next.
 
 ## Objective
 
 Before replacing hardware or installing Linux, I wanted to establish what the existing Windows system could tell me about the laptop's performance, storage and memory.
 
-The device is an Acer Aspire 5732Z with an Intel Pentium P6200, 4 GB DDR3 memory and a 500 GB Hitachi 5400 RPM hard disk.
+The device is an Acer Aspire 5732Z with an Intel Pentium P6200, 4 GB DDR3 memory and originally a 500 GB Hitachi 5400 RPM hard disk.
 
 ## What I checked
 
@@ -65,9 +65,31 @@ The laptop is still slow, and the 5400 RPM hard disk is the likely performance b
 - **Firmware access:** F2 requested a setup password. The F12 one-time boot menu was available and listed the installer USB as USB HDD: MIMOBOT.
 - **Installer verification:** Rufus ISO Image mode failed with an invalid cluster size error. DD Image mode completed on the 2 GB USB. The Acer then reached the Debian 13 installer menu in BIOS mode. I stopped at the menu with the original HDD still installed.
 
+## Session 03 — SSD upgrade and Debian installation (21 December 2026)
+
+**Goal:** Replace the existing mechanical drive, verify the replacement independently of the USB installer, then install Debian and confirm a successful first boot on the Acer.
+
+| Observation | Action and result |
+| --- | --- |
+| 009 — Physical SSD replacement | I removed the original Hitachi HDD, transferred the original metal mounting rails to the WD Green 240 GB 2.5-inch SATA SSD and secured it in the drive bay. The rails did not initially sit flush; I checked the seating and alignment rather than using the screws to force them into place. |
+| 010 — Firmware detection | Before starting the Debian installer, I entered the F12 Boot Manager and found the WD Green model listed. A subsequent boot attempt displayed “No bootable device.” The firmware could see the SSD, but it did not yet have a bootable operating system. |
+| 011 — Installer disk verification and partitioning | I started the Debian 13 amd64 USB in legacy BIOS mode. The installer identified the WD SSD as `/dev/sda` (240.1 GB) and the installer USB as `/dev/sdb` (2.0 GB). I used guided partitioning only on the SSD, reviewed the proposed changes, then confirmed a 236.1 GB ext4 root partition and 3.9 GB swap. The installer displayed ext4 creation on `/dev/sda`, not the USB. |
+| 012 — Installation and first boot | I selected English and a Danish keyboard, configured Wi‑Fi and used a regular user account with administrative access through `sudo` rather than setting a root password. After package installation, I selected the whole SSD (`/dev/sda`) for GRUB. The installer reported completion. On reboot I saw GRUB, startup service messages, the Debian 13 login, and the Debian GNU/Linux 13 (trixie) welcome screen after signing in. |
+
+### Selected evidence — Session 03
+
+- ![Original HDD seated in the Acer drive bay](evidence/session-03-original-hdd.jpg)
+- ![Original HDD removed, with its SATA connector visible](evidence/session-03-hdd-removed.jpg)
+- ![WD Green 240 GB SSD secured in the original drive bay](evidence/session-03-ssd-installed.jpg)
+- ![Acer F12 Boot Manager listing the replacement SSD](evidence/session-03-ssd-detected.jpg)
+- ![Debian partitioning summary for the 240.1 GB SSD](evidence/session-03-partition-plan.jpg)
+- ![Debian GNU/Linux 13 welcome screen after first boot](evidence/session-03-debian-first-boot.jpg)
+
+**Status:** SSD replacement, installation and boot to the graphical session verified. This is a learning project and a performance upgrade, not a repair for a confirmed drive failure. No before-and-after performance benchmark, post-install networking check or extended stability test was performed during this session.
+
 ## Next step
 
-Replace the existing HDD with the WD Green 240 GB 2.5-inch SATA SSD. Boot the verified Debian 13.8 amd64 netinst USB and confirm the installer detects the SSD before installation.
+Verify post-install networking and system health, document the storage layout from Debian, and begin Linux administration practice. Keep the original HDD as a fallback.
 
 ## Privacy and evidence limits
 
