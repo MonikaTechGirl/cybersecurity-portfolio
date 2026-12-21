@@ -1,7 +1,7 @@
 # Acer Aspire 5732Z — Hardware Diagnostics, SSD Upgrade and Debian
 
-> Personal Home IT Lab · Project 02 · Session 01 · 18 December 2026  
-> Status: Hardware baseline, SSD replacement and first Debian boot verified; Linux lab practice is next.
+> Personal Home IT Lab · Project 02 · Sessions 01–04 · 18–21 December 2026  
+> Status: Hardware baseline, SSD replacement and first Debian boot verified; first Debian checks and sudo log review complete. Follow-up testing remains open.
 
 ## Objective
 
@@ -87,9 +87,41 @@ The laptop is still slow, and the 5400 RPM hard disk is the likely performance b
 
 **Status:** SSD replacement, installation and boot to the graphical session verified. This is a learning project and a performance upgrade, not a repair for a confirmed drive failure. No before-and-after performance benchmark, post-install networking check or extended stability test was performed during this session.
 
+## Session 04 — Debian checks and authentication logs (21 December 2026)
+
+Debian practice 01 · I checked the installation and used my own terminal activity to interpret the logs.
+
+### 013 — Debian and kernel
+
+I checked /etc/os-release and uname -r. The Acer runs Debian GNU/Linux 13.8 (trixie) with kernel 6.12.122+deb13-amd64 and the GNOME desktop.
+
+### 014 — Processor and memory
+
+lscpu identified an Intel Pentium P6200 at 2.13 GHz with two cores and two threads. Linux reported VMX unsupported and flagged MDS as vulnerable. The microcode question remains open. With free -h I saw 1.3 GiB used and 2.2 GiB available out of 3.5 GiB. Swap use was zero.
+
+### 015 — Where Debian runs
+
+lsblk identified the WD Green WDS240G2G0A-00JH30 as /dev/sda (223.6 GiB, ROTA 0). The root partition was /dev/sda1 and swap was /dev/sda5 (3.7 GiB). df -h / showed 5.0 GiB used and 200 GiB available on the 216 GiB filesystem (3% used).
+
+### 016 — Current state and earlier errors
+
+systemctl --failed returned zero failed system units. The journal still contained earlier errors. I saw four entries with journalctl -p err -b --no-pager. My account belonged to sudo but neither adm nor systemd-journal. Running the query with sudo also showed ALSA rules and a GNOME Keyring message alongside PipeWire video and GNOME startup errors. Their impact remains unverified.
+
+### 017 — Tracing my own sudo attempts
+
+I thought the terminal had frozen when the password prompt showed no characters. I compared the boot error log with sudo journalctl -b _COMM=sudo --no-pager. The errors at 23:13:06 and 23:15:15 matched interrupted prompts. At 23:16:25 a root session opened and closed for my journal query. At 23:22:06 the follow-up query opened another session. Two messages per interruption made four error lines. Counting lines alone would have overstated the number of attempts.
+
+### Selected evidence — Session 04
+
+![GNOME System Monitor during the first Debian session](evidence/session-04-resources.jpg)
+
+![WD Green SSD and partition sizes reported by lsblk](evidence/session-04-storage.jpg)
+
+![No failed system units at the time of the check](evidence/session-04-services.jpg)
+
 ## Next step
 
-Verify post-install networking and system health, document the storage layout from Debian, and begin Linux administration practice. Keep the original HDD as a fallback.
+Check SSD SMART data and TRIM, then review updates, CPU microcode and startup errors. Networking, peripherals, sustained cooling and stability still need testing. Keep the original HDD as a fallback.
 
 ## Privacy and evidence limits
 
@@ -97,4 +129,4 @@ The public images are selected, privacy-safe copies. The computer name and drive
 
 ## Skills practised
 
-Windows diagnostics, Task Manager, Resource Monitor, Command Prompt, WMIC, CHKDSK, Event Viewer, Disk Management, SMART interpretation, evidence validation and technical documentation.
+Windows diagnostics, Task Manager, Resource Monitor, Command Prompt, WMIC, CHKDSK, Event Viewer, Disk Management, Linux administration, journal filtering, event correlation, SMART interpretation, evidence validation and technical documentation.
