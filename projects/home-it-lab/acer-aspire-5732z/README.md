@@ -1,7 +1,7 @@
 # Acer Aspire 5732Z — Hardware Diagnostics, SSD Upgrade and Debian
 
-> Personal Home IT Lab · Project 02 · Sessions 01–04 · 18–21 December 2026  
-> Status: Hardware baseline, SSD replacement and first Debian boot verified; first Debian checks and sudo log review complete. Follow-up testing remains open.
+> Personal Home IT Lab · Project 02 · Sessions 01–05 · 18–22 December 2026  
+> Status: Hardware and Debian setup completed on 22 December 2026. Ready for local Linux practice.
 
 ## Objective
 
@@ -119,9 +119,63 @@ I thought the terminal had frozen when the password prompt showed no characters.
 
 ![No failed system units at the time of the check](evidence/session-04-services.jpg)
 
-## Next step
+## Session 05 — Debian verification (22 December 2026)
 
-Check SSD SMART data and TRIM, then review updates, CPU microcode and startup errors. Networking, peripherals, sustained cooling and stability still need testing. Keep the original HDD as a fallback.
+### 018 — SSD self-test
+
+SMART reported PASSED. The first test log was empty, so I checked again. The short self-test then showed Completed without error. I recorded raw values of 49 for attributes 5 and 170 for future comparison.
+
+### 019 — Weekly TRIM
+
+The weekly fstrim timer was enabled and waiting. A manual run trimmed 210.3 GiB. This figure describes the ranges reported to the SSD, not space recovered.
+
+### 020 — Debian updates
+
+I upgraded six WebKitGTK and JavaScriptCore packages. The follow-up check listed no pending upgrades.
+
+### 021 — CPU protection
+
+The boot log confirmed a microcode update from 0x2 to 0x7. Linux still reported MDS as vulnerable with SMT disabled. MMIO stale data status remained unknown.
+
+### 022 — USB mouse
+
+A brief disconnect and automatic reconnection matched the USB mouse. It worked afterwards. The cause remains unclear.
+
+### 023 — Speaker test
+
+Debian detected the ALC272X audio device. The stereo test completed, but I heard crackling instead of speech. I deferred the speaker issue.
+
+### 024 — Wi-Fi and DNS
+
+The gateway and an external IP each answered all four pings. Average round-trip times were 8.099 ms and 27.296 ms respectively. The name lookup returned six unique IPv4 addresses. Ethernet was untested.
+
+### 025 — Battery wear
+
+The battery showed 97% charge but retained only 30% of its design capacity (14.256 of 47.52 Wh). I plan to keep the charger nearby.
+
+### 026 — Listening services
+
+I checked the firewall rules and listening sockets. CUPS was listening on TCP 631 on loopback only. I also identified Avahi and DHCPv6 sockets.
+
+### 027 — Firewall setup
+
+I enabled UFW at startup and verified the active defaults. Incoming connections are denied by default and outgoing connections are allowed. Logging was set to low.
+
+### 028 — Final system check
+
+The CPU cores measured 49 °C and 44 °C. These were spot readings. At the final check, systemctl --failed listed zero failed system units. Earlier journal errors remain documented.
+
+### Selected evidence — Session 05
+
+![The SSD short self-test completed without error.](evidence/session-05-smart.jpg)
+
+![UFW status and default traffic policies.](evidence/session-05-firewall.jpg)
+
+![CPU temperatures and the final systemd check.](evidence/session-05-health.jpg)
+
+### Project 02 outcome
+
+The Acer is ready for local Debian practice. I kept the original HDD as a fallback. Battery wear, unreliable audio and incomplete CPU protection remain documented. I did not run a sustained cooling test or a controlled speed comparison.
 
 ## Privacy and evidence limits
 
