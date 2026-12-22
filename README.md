@@ -8,10 +8,11 @@ I'm developing practical technical skills through personal lab work, simulated h
 
 | Project | What I did and found | Status |
 | --- | --- | --- |
-| [Real-World Phishing Investigation](projects/real-world-phishing-investigation/README.md) | Investigated six emails; compared authentication, IP reputation and historical URL scans. | Completed passive investigation |
-| [HP ProBook Diagnostics](projects/home-it-lab/hp-probook-diagnostics/README.md) | Inspected and reassembled a laptop; verified Windows boot, 4 GB RAM detection and all four USB ports. | Diagnostic learning completed; faults remain unresolved |
-| [Acer Aspire 5732Z Baseline](projects/home-it-lab/acer-aspire-5732z/README.md) | Established the Windows, HDD and RAM baseline before an SSD upgrade and Linux installation. | Session 01 completed; project in progress |
-| [Hidden SSID Troubleshooting](projects/it-support/hidden-ssid/README.md) | Restored a simulated wireless connection; requester confirmed access. | Resolved in simulation |
+| [Acer Aspire 5732Z · SSD and Debian 13](projects/home-it-lab/acer-aspire-5732z/README.md) | Replaced the HDD, installed Debian, verified SMART and TRIM, tested networking and configured UFW. | Setup completed in five sessions |
+| [Hidden SSID Troubleshooting](projects/it-support/hidden-ssid/README.md) | Configured a hidden Wi-Fi network and confirmed access with the requester. | Resolved in simulation |
+| [HP ProBook 4510s Diagnostics](projects/home-it-lab/hp-probook-diagnostics/README.md) | Reassembled the laptop and checked Windows startup, 4 GB RAM detection and four USB ports. | Diagnostics complete, faults documented |
+| [Linux Log Analysis](projects/linux-log-analysis/README.md) | Reviewed authentication and web logs and counted 718 matching password failure entries. | Praxexa training exercise |
+| [Real-World Phishing Investigation](projects/real-world-phishing-investigation/README.md) | Compared authentication results, IP reputation and historical URL scans across six emails. | Passive investigation complete |
 
 ## IT Support and Networking
 
@@ -36,15 +37,19 @@ I'm developing practical technical skills through personal lab work, simulated h
 
 [HP ProBook 4510s Diagnostics](projects/home-it-lab/hp-probook-diagnostics/README.md) — physical hardware, firmware and Windows troubleshooting. The laptop booted after reassembly; RAM detection, keyboard, touchpad, speakers, DVD eject and all four USB ports were verified. Windows Memory Diagnostic detected no errors (Event ID 1101). The diagnostic learning project is complete; battery, BIOS, drive health, RTC and Wi-Fi findings remain unresolved.
 
-[Acer Aspire 5732Z — Windows Hardware Baseline](projects/home-it-lab/acer-aspire-5732z/README.md) — Task Manager, Resource Monitor, WMIC, SMART, CHKDSK, Event Viewer, Disk Management and Windows Memory Diagnostic. Session 01 found no RAM errors, file-system problems or SMART failure within the checks performed. The wider SSD and Linux project remains in progress.
+[Acer Aspire 5732Z — SSD upgrade and Debian 13](projects/home-it-lab/acer-aspire-5732z/README.md) — I documented 28 observations across five sessions. After checking Windows, the original disk and RAM, I installed a 240 GB SSD and Debian 13. The short SMART test completed without error. I checked weekly TRIM, applied updates, tested Wi-Fi and DNS, and verified that UFW was active and enabled for startup. The setup was completed on 22 December 2026. Battery wear, unreliable audio and the CPU's reported MDS vulnerability remain documented.
 
 ## Linux and technical foundations
+
+[Linux Log Analysis and Parsing](projects/linux-log-analysis/README.md) — I used `grep` to count 718 lines matching `Failed password` in a Praxexa training log. The count alone cannot establish an attack. I also reviewed system, package and web server logs.
+
+[Debian journal investigation](projects/home-it-lab/acer-aspire-5732z/README.md#017--tracing-my-own-sudo-attempts) — I matched timestamps and process IDs to my own interrupted sudo prompts. Two interruptions produced four error lines.
 
 [Linux Fundamentals](projects/linux-fundamentals/README.md) — Praxexa training module, 40/40 exercises passed. The full SOC track is still in progress.
 
 ## Tools and skills
 
-Windows Event Viewer, Command Prompt, Active Directory (simulated), TCP/IP, DHCP, Wi-Fi troubleshooting, Linux shell, Gmail header analysis, AbuseIPDB, IPinfo and urlscan.io.
+Windows Event Viewer, Command Prompt, Active Directory (simulated), TCP/IP, DHCP, Wi-Fi troubleshooting, Debian, Bash, journalctl, SMART, UFW, DNS, Gmail header analysis, AbuseIPDB, IPinfo and urlscan.io.
 
 ## Documentation standards
 
@@ -55,6 +60,6 @@ Every case describes the problem, actions, findings, verification and next steps
 
 ## Learning roadmap
 
-Continue building IT support, networking, Linux and security operations skills. Cloud security, governance, risk and compliance (GRC), and AI governance are longer-term interests, not claimed professional experience.
+My current focus is Windows support, networking and Linux administration. I also practise SQL and Python for data filtering and log analysis. Cloud security, governance, risk and compliance (GRC), and AI governance are longer-term interests, not claimed professional experience.
 
 This is a learning portfolio, not a record of professional employment. No credentials, raw private emails or personal account data are intentionally published.
