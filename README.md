@@ -18,6 +18,7 @@ I'm developing practical technical skills through personal lab work, simulated h
 
 | Project | Focus | Verification |
 | --- | --- | --- |
+| [Getting Started with Cisco Packet Tracer](projects/networking/cisco-packet-tracer/README.md) | Simulated Ethernet, Wi-Fi, DHCP and IPv4 troubleshooting | Course completed; practical 4/4; final passed |
 | [DHCP and APIPA](projects/it-support/dhcp-apipa/README.md) | Windows IP configuration and lease renewal | Lease restored; internet not tested |
 | [Active Directory New Hire](projects/it-support/ad-new-hire/README.md) | User provisioning and organizational units | Account properties checked; sign-in not tested |
 | [Hidden SSID](projects/it-support/hidden-ssid/README.md) | Wi-Fi profile configuration and user communication | Simulated requester confirmed access |
