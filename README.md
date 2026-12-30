@@ -18,6 +18,7 @@ I'm developing practical technical skills through personal lab work, simulated h
 
 | Project | Focus | Verification |
 | --- | --- | --- |
+| [SysDesks Help Desk Professional](projects/it-support/sysdesks-help-desk-professional/README.md) | Practical Windows, account, networking and hardware support simulations | Certificate earned 30 Dec 2026; No Loose Ends achievement: 25 fault-free closures |
 | [Getting Started with Cisco Packet Tracer](projects/networking/cisco-packet-tracer/README.md) | Simulated Ethernet, Wi-Fi, DHCP and IPv4 troubleshooting | Course completed; practical 4/4; final passed |
 | [DHCP and APIPA](projects/it-support/dhcp-apipa/README.md) | Windows IP configuration and lease renewal | Lease restored; internet not tested |
 | [Active Directory New Hire](projects/it-support/ad-new-hire/README.md) | User provisioning and organizational units | Account properties checked; sign-in not tested |
@@ -63,4 +64,4 @@ Every case describes the problem, actions, findings, verification and next steps
 
 My current focus is Windows support, networking and Linux administration. I also practise SQL and Python for data filtering and log analysis. Cloud security, governance, risk and compliance (GRC), and AI governance are longer-term interests, not claimed professional experience.
 
-This is a learning portfolio, not a record of professional employment. No credentials, raw private emails or personal account data are intentionally published.
+This is a learning portfolio, not a record of professional employment. No account credentials, raw private emails or personal account data are intentionally published.
