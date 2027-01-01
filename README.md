@@ -18,6 +18,7 @@ I'm developing practical technical skills through personal lab work, simulated h
 
 | Project | Focus | Verification |
 | --- | --- | --- |
+| [Home Network Simulation](projects/networking/home-network-simulation/README.md) | Guided Wi-Fi LAN, WAN, DHCP, DNS, HTTP, WPA2 and troubleshooting lab | Completed; all 8 endpoints achieved 0% final packet loss; HTTP results documented |
 | [SysDesks Help Desk Professional](projects/it-support/sysdesks-help-desk-professional/README.md) | Practical Windows, account, networking and hardware support simulations | Certificate earned 30 Dec 2026; No Loose Ends achievement: 25 fault-free closures |
 | [Getting Started with Cisco Packet Tracer](projects/networking/cisco-packet-tracer/README.md) | Simulated Ethernet, Wi-Fi, DHCP and IPv4 troubleshooting | Course completed; practical 4/4; final passed |
 | [DHCP and APIPA](projects/it-support/dhcp-apipa/README.md) | Windows IP configuration and lease renewal | Lease restored; internet not tested |
